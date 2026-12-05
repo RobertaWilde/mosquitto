@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid69558",
+  "B": "/home/dev/feedback/uid69558",
+  "sha": "ecb23b9668d09858265bbfe9421806e917a7513c",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "eclipse-mosquitto",
+    "repo": "mosquitto",
+    "sha": "ecb23b9668d09858265bbfe9421806e917a7513c"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "mosquitto",
+    "cloneUrl": "https://github.com/RobertaWilde/mosquitto.git"
+  },
+  "at": "2026-12-05T19:33:42.031Z"
+}

@@ -328,6 +328,8 @@ void acl_file__cleanup(struct acl_file_data *data)
 {
 	struct acl__user *user, *user_tmp;
 
+	acl_file__client_cache_cleanup(data);
+
 	HASH_ITER(hh, data->acl_users, user, user_tmp){
 		HASH_DELETE(hh, data->acl_users, user);
 		mosquitto_FREE(user->username);

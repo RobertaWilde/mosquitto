@@ -18,7 +18,11 @@ Contributors:
 #ifndef ACL_FILE_H
 #define ACL_FILE_H
 
+#include <stdbool.h>
+#include <stddef.h>
 #include <uthash.h>
+
+struct mosquitto;
 
 struct acl__entry {
 	struct acl__entry *next, *prev;
@@ -28,6 +32,34 @@ struct acl__entry {
 	int ccount;
 };
 
+struct acl__topic_entry {
+	struct acl__topic_entry *next;
+	char *filter;
+	bool wildcard;
+};
+
+/* Index for the wildcard part of an allowed topic filter. The referenced
+ * topic entry owns the filter string. */
+struct acl__wildcard_cover {
+	struct acl__wildcard_cover *next;
+	struct acl__topic_entry *topic;
+	size_t literal_prefix_len;
+	bool has_hash;
+};
+
+/* Per-client view of the ACL file. allowed_topics is the effective set of
+ * topic filters granted to this client, denied_topics is the set that must
+ * not be included in a subscription, and wildcard_coverage indexes the
+ * allowed topics that can authorize a wildcard subscription. */
+struct acl__client {
+	UT_hash_handle hh;
+	const struct mosquitto *context;
+	char *clientid;
+	char *username;
+	struct acl__topic_entry *allowed_topics;
+	struct acl__wildcard_cover *wildcard_coverage;
+	struct acl__topic_entry *denied_topics;
+};
 
 struct acl__user {
 	UT_hash_handle hh;
@@ -41,12 +73,15 @@ struct acl_file_data {
 	struct acl__user *acl_users;
 	struct acl__user acl_anon;
 	struct acl__entry *acl_patterns;
+	struct acl__client *acl_clients;
 };
 
 
 int acl_file__parse(struct acl_file_data *data);
 int acl_file__check(int event, void *event_data, void *userdata);
+int acl_file__disconnect(int event, void *event_data, void *userdata);
 int acl_file__reload(int event, void *event_data, void *userdata);
+void acl_file__client_cache_cleanup(struct acl_file_data *data);
 void acl_file__cleanup(struct acl_file_data *data);
 
 #endif

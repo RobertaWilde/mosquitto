@@ -1,0 +1,4 @@
+/home/dev/feedback/uid69558/build-verify/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/foo.dir
+/home/dev/feedback/uid69558/build-verify/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/boo.dir
+/home/dev/feedback/uid69558/build-verify/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/edit_cache.dir
+/home/dev/feedback/uid69558/build-verify/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/rebuild_cache.dir
